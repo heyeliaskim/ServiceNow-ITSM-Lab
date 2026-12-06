@@ -4,7 +4,7 @@
 
 This project simulates the IT service management operations of Woof Technologies using ServiceNow.
 
-Using the Active Directory environment from my previous projects, I recreated several common IT support scenarios involving authentication, DNS, account lockouts, and resource access. ServiceNow was used to manage incidents, document technical investigations, and coordinate escalations between IT support teams.
+Using the Active Directory environment from my previous projects, I recreated several common IT support scenarios involving authentication, DNS, account lockouts, and resource access. ServiceNow was used to manage incidents, document troubleshooting, and coordinate escalations.
 
 The lab also covers configuration item management, service level agreements (SLAs), automated service request approvals, access provisioning, and knowledge management.
 
@@ -31,8 +31,6 @@ A ServiceNow Personal Developer Instance (PDI) was configured with employee acco
 
 **Assignment Groups**
 
-Separate assignment groups were created based on the responsibilities of each IT support team.
-
 - **IT Service Desk:** Incident triage and end-user support.
 - **IT Infrastructure:** Server, network, and infrastructure support.
 - **Identity and Access Management (IAM):** Account administration and resource access management.
@@ -40,7 +38,7 @@ Separate assignment groups were created based on the responsibilities of each IT
 
 **Configuration Management Database (CMDB)**
 
-Configuration items were created for the existing systems and associated with their respective support groups.
+Configuration items were created for the following systems and linked to their support groups.
 
 - **DC01:** Windows Server 2022 domain controller and DNS server.
 - **WIN11-01:** Domain-joined Windows 11 workstation.
@@ -50,7 +48,7 @@ Configuration items were created for the existing systems and associated with th
 
 Incidents were prioritized based on impact and urgency, linked to affected configuration items, and assigned to the appropriate support teams.
 
-Work notes were used to document troubleshooting activities, while additional comments were used to communicate updates to employees. Saved filters make it easier to identify active, unassigned, and high-priority incidents without having to review the entire incident queue.
+Work notes were used to document troubleshooting, and additional comments were used to communicate updates to employees. Saved filters were created for active, unassigned, and high-priority incidents.
 
 <img width="2541" height="428" alt="incident-queue" src="https://github.com/user-attachments/assets/5cba9e72-5f80-4fd6-8d07-7c2582c6a5ce" />
 
@@ -60,7 +58,7 @@ A Sales employee reported being unable to log in to a domain workstation after f
 
 After simulating identity verification, the employee's password was reset through Active Directory Users and Computers (ADUC) using a helpdesk account with delegated permissions.
 
-The account was configured to require a password change at the next logon. Successful authentication was verified before resolving the incident.
+The employee was required to change their password at the next logon. The incident was resolved after confirming the employee could log in.
 
 ### Incident 2: Active Directory Account Lockout
 
@@ -81,7 +79,7 @@ data.win.system.eventID: 4740 AND agent.name: DC01
 
 <img width="2010" height="924" alt="account-lockout-investigation" src="https://github.com/user-attachments/assets/03410e42-a3f0-42f5-a1e7-c4fd14249a4c" />
 
-Since the helpdesk account did not have permission to unlock domain accounts, the incident was escalated to Identity and Access Management, where the account was unlocked by an authorized administrator.
+The helpdesk account did not have permission to unlock domain accounts. The incident was escalated to IAM, where an authorized administrator unlocked the account.
 
 ### Incident 3: DNS Resolution Failure
 
@@ -100,9 +98,7 @@ Test-NetConnection -ComputerName 192.168.23.100 -Port 389
 
 The incident was escalated to IT Infrastructure after identifying the incorrect DNS configuration. The system administrator corrected the DNS settings and cleared the local DNS cache.
 
-DNS resolution, domain controller discovery, and access to domain resources were tested to verify the resolution.
-
-The screenshot below shows the incident activity history, including troubleshooting, assignment changes, escalation, and resolution.
+Testing confirmed that the workstation could resolve internal DNS records, locate the domain controller, and access domain resources.
 
 <img width="1525" height="1094" alt="incident-escalation-workflow" src="https://github.com/user-attachments/assets/ac243aaa-854d-4658-9f3d-1aaa57c2bfe7" />
 
@@ -118,7 +114,7 @@ Get-SmbShareAccess -Name Finance
 icacls "C:\Shares\Finance"
 ```
 
-The investigation confirmed that the employee was missing the security group membership required to access the Finance share.
+The employee was not a member of the security group required in order to access the Finance share.
 
 The incident was escalated to Identity and Access Management, where the employee's group membership was restored following simulated manager authorization.
 
@@ -128,9 +124,9 @@ A custom resolution SLA named **Woof - P3 Incident** was configured to track Pri
 
 The SLA pauses when an incident is placed on hold while awaiting the caller, resumes when the pause conditions are no longer met, and stops when the incident is resolved or closed.
 
-A five-minute resolution target was used to shorten the testing process.
+A five-minute resolution target was used for testing.
 
-During initial testing, I ran into an issue where the custom SLA was not attaching to incidents. After reviewing the existing SLA definitions, deactivating a preconfigured SLA, and simplifying the start conditions, the custom SLA successfully attached.
+During testing, I noticed that the custom SLA was not attaching to incidents. After deactivating a preconfigured SLA and simplifying the start conditions, the custom SLA attached as expected.
 
 Test incidents were created to evaluate SLA completion, pause and resume conditions, and breach behavior.
 
@@ -138,13 +134,13 @@ Test incidents were created to evaluate SLA completion, pause and resume conditi
 
 ## Service Request Management
 
-A service catalog item named **Shared Folder Access Request** was created to manage employee requests for access to departmental network shares.
+A service catalog item named **Shared Folder Access Request** was created for employees to request access to network shares.
 
 The request form collects the employee requiring access, requested resource, access level, business justification, and approving manager.
 
 **Automated Approval Workflow**
 
-An automated approval workflow was configured using ServiceNow Workflow Studio to route access requests to the designated manager.
+ServiceNow Workflow Studio was used to automate manager approvals.
 
 Once approved, a fulfillment task is automatically generated and assigned to Identity and Access Management. The requested item's state is updated based on the outcome of the fulfillment task. Rejected requests are configured to close without generating a task.
 
@@ -154,7 +150,7 @@ To test the workflow, an HR employee submitted a request for read access to the 
 
 After the Finance manager approved the request, a fulfillment task was automatically generated and assigned to Identity and Access Management.
 
-Rather than adding the employee to the existing Finance departmental security group, I created a separate security group named `Finance_Share_Read` to grant access to the requested resource without assigning unnecessary permissions.
+To maintain least privilege, I created a separate security group named **Finance_Share_Read** instead of adding the employee to the Finance department's security group.
 
 **Troubleshooting Access Permissions**
 
@@ -173,15 +169,15 @@ The share path was corrected, and Read & execute permissions were granted to the
 icacls "C:\Shares\Finance" /grant "WOOF\Finance_Share_Read:(OI)(CI)(RX)"
 ```
 
-Once both configuration issues were resolved, access was tested again using the employee's account, confirming that the Finance share was accessible. The troubleshooting process and results were documented in the fulfillment task.
+Testing confirmed that the employee could access the Finance share. The troubleshooting steps and results were documented in the fulfillment task.
 
 <img width="2486" height="1129" alt="service-request-approval" src="https://github.com/user-attachments/assets/6fd18c8e-cf3d-475b-b89c-957823a21b25" />
 
-While the approval workflow was automated in ServiceNow, access provisioning was performed manually through Active Directory. In a production environment, the approver should be determined automatically based on resource ownership, with additional controls to prevent self-approval and handle approval timeouts.
+Although approvals were automated, access was granted manually through Active Directory. In a production environment, the workflow should automatically select the approver based on resource ownership, prevent self-approval, and handle approval timeouts.
 
 ## Knowledge Management
 
-To standardize password reset procedures for the IT Service Desk, a knowledge article titled **Resetting Active Directory User Passwords** was developed and published within the Woof Technologies IT Support knowledge base.
+A knowledge article titled Resetting Active Directory User Passwords was published in the Woof Technologies IT Support knowledge base to standardize password reset procedures.
 
 The article covers identity verification, password resets using delegated permissions, secure credential handling, authentication verification, and escalation procedures.
 
@@ -189,6 +185,6 @@ The article covers identity verification, password resets using delegated permis
 
 ## Key Takeaways
 
-A big takeaway from this project was the importance of documenting technical investigations. Accurate work notes allow technicians to understand what has already been tested and continue troubleshooting without duplicating work.
+A big takeaway from this project was the importance of documenting technical investigations. Accurate work notes allow technicians to pick up where others left off without repeating troubleshooting steps.
 
-This project also allowed me to apply my existing knowledge of Active Directory, access controls, and security monitoring within an IT service management environment. Configuring and testing the approval workflow reinforced the importance of separating access authorization from fulfillment and verifying permissions after changes are made.
+Working with ServiceNow also helped me better understand how incident management, access management, and security monitoring fit into IT operations. The access request workflow was a good example of why granting access and authorizing access should be treated as separate responsibilities.
