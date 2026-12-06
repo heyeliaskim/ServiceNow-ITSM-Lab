@@ -10,23 +10,17 @@ The project also covers configuration item management, service level agreements,
 
 ## Project Objectives
 
-- Manage incidents throughout the ticket lifecycle.
-- Investigate, troubleshoot, and resolve technical issues.
-- Establish assignment groups and escalation paths.
-- Manage configuration items within the CMDB.
+- Manage, investigate, and resolve incidents throughout the ticket lifecycle.
+- Establish assignment groups, escalation paths, and configuration items.
 - Configure and validate service level agreements (SLAs).
-- Automate service request approvals and fulfillment task creation.
-- Manage resource access based on the principle of least privilege.
+- Automate service request approvals and manage resource access based on least privilege.
 - Develop and publish technical knowledge base documentation.
 
 ## Tools and Technologies
 
-- ServiceNow IT Service Management (ITSM)
-- ServiceNow Workflow Studio
-- Active Directory Domain Services (AD DS)
-- Windows Server 2022
-- Windows 11 Pro
-- Remote Server Administration Tools (RSAT)
+- ServiceNow ITSM and Workflow Studio
+- Windows Server 2022 and Windows 11 Pro
+- Active Directory and RSAT
 - PowerShell
 - Wazuh SIEM
 - VMware Workstation Pro
@@ -136,13 +130,11 @@ The incident was escalated to Identity and Access Management, where the employee
 
 ## Service Level Agreements (SLAs)
 
-A custom resolution SLA named **Woof - P3 Incident** was configured to track Priority 3 incidents assigned to the IT Service Desk.
+A custom resolution SLA named **Woof - P3 Incident** was configured with the following conditions:
 
-- **Duration:** 5 minutes.
-- **Schedule:** 24/7.
+- **Resolution Target:** 5 minutes (24/7).
 - **Start:** Priority 3 incident assigned to the IT Service Desk.
-- **Pause:** Incident placed on hold while awaiting the caller.
-- **Resume:** Incident no longer awaiting the caller.
+- **Pause/Resume:** Based on whether the incident is awaiting the caller.
 - **Stop:** Incident resolved or closed.
 - **Cancel:** Incident canceled or changed to a different priority.
 
@@ -165,12 +157,10 @@ The request form collected the employee's information, requested resource, acces
 
 ServiceNow Workflow Studio was used to automate the approval and fulfillment process.
 
-1. Retrieve the submitted catalog variables.
-2. Route the request to the designated manager for approval.
-3. Generate a fulfillment task upon approval.
-4. Assign the task to Identity and Access Management.
-5. Wait for the fulfillment task to be completed.
-6. Update the requested item based on the fulfillment outcome.
+1. Retrieve submitted catalog variables and route the request to the designated manager.
+2. Generate and assign a fulfillment task to Identity and Access Management upon approval.
+3. Wait for task completion and update the requested item based on the fulfillment outcome.
+4. Close rejected requests without generating a fulfillment task.
 
 Rejected requests are configured to close without generating a fulfillment task.
 
@@ -216,13 +206,7 @@ In a production environment, the approver should be determined automatically bas
 
 A knowledge base named **Woof Technologies - IT Support** was created to standardize technical support procedures.
 
-A knowledge article titled **Resetting Active Directory User Passwords** was developed and published, covering:
-
-- Employee identity verification.
-- Password resets using delegated permissions.
-- Secure communication of temporary credentials.
-- Authentication verification.
-- Incident documentation and escalation procedures.
+A knowledge article titled **Resetting Active Directory User Passwords** was developed and published. The article covers identity verification, password resets using delegated permissions, secure credential handling, authentication verification, and escalation procedures.
 
 
 <img width="1669" height="864" alt="knowledge-base-article" src="https://github.com/user-attachments/assets/d13b8b6d-5177-426a-b801-833076f3e3bf" />
@@ -230,9 +214,8 @@ A knowledge article titled **Resetting Active Directory User Passwords** was dev
 
 ## Key Takeaways
 
-- Effective incident management requires technical troubleshooting, prioritization, communication, and documentation.
-- Assignment groups and delegated permissions establish clear escalation paths while supporting least privilege.
-- Security event logs provide additional context when investigating authentication issues.
-- SLAs provide visibility into incident resolution performance.
-- Automated approval workflows separate access authorization from technical fulfillment.
-- Effective resource access management requires reviewing security group membership, SMB permissions, and NTFS permissions.
+## Key Takeaways
+
+A big takeaway from this project was the importance of documenting technical investigations and maintaining clear communication between IT support teams. Accurate work notes and defined escalation paths allow technicians to continue troubleshooting without duplicating work.
+
+It was also valuable to apply my existing knowledge of Active Directory, access controls, and security monitoring within an IT service management environment. Configuring and testing automated approval workflows reinforced the importance of separating access authorization from fulfillment and verifying that permissions work as intended.
