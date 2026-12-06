@@ -122,7 +122,7 @@ The investigation confirmed that the employee was missing the security group mem
 
 The incident was escalated to Identity and Access Management, where the employee's group membership was restored following simulated manager authorization.
 
-## Service Level Agreements (SLAs)
+## Service Level Agreements
 
 A custom resolution SLA named **Woof - P3 Incident** was configured to track Priority 3 incidents assigned to the IT Service Desk.
 
