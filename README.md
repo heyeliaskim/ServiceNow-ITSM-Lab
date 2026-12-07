@@ -27,7 +27,7 @@ The project focuses on incident prioritization, technical investigation, escalat
 
 ## Lab Environment
 
-A ServiceNow Personal Developer Instance (PDI) was configured with employee accounts, assignment groups, role-based permissions, and configuration items representing the existing IT infrastructure.
+A ServiceNow Personal Developer Instance (PDI) was configured to represent the IT support environment for Woof Technologies. Employee accounts, assignment groups, role-based permissions, and configuration items were established to support incident management and service request fulfillment.
 
 **Assignment Groups**
 
@@ -39,6 +39,7 @@ A ServiceNow Personal Developer Instance (PDI) was configured with employee acco
 **Configuration Management Database (CMDB)**
 
 Configuration items were created for the following systems and linked to their support groups.
+Associating incidents with configuration items helps technicians identify affected systems, determine the appropriate support team, and maintain a record of recurring infrastructure issues.
 
 - **DC01:** Windows Server 2022 domain controller and DNS server.
 - **WIN11-01:** Domain-joined Windows 11 workstation.
@@ -46,32 +47,35 @@ Configuration items were created for the following systems and linked to their s
 
 ## Incident Management
 
-Incidents were prioritized based on impact and urgency, linked to affected configuration items, and assigned to the appropriate support teams.
+Incidents were prioritized based on business impact and urgency, linked to affected configuration items, and assigned to the appropriate support teams.
 
-Work notes were used to document troubleshooting, and additional comments were used to communicate updates to employees. Saved filters were created for active, unassigned, and high-priority incidents.
+Work notes document technical findings, troubleshooting steps, and escalation details. Additional comments provide updates to employees without exposing internal troubleshooting information.
+
+Saved filters provide visibility into active, unassigned, and high-priority incidents.
 
 <img width="2541" height="428" alt="incident-queue" src="https://github.com/user-attachments/assets/5cba9e72-5f80-4fd6-8d07-7c2582c6a5ce" />
+
 
 ### Incident 1: Forgotten Domain Password
 
 A Sales employee reported being unable to log in to a domain workstation after forgetting their password.
 
-After simulating identity verification, the employee's password was reset through Active Directory Users and Computers (ADUC) using a helpdesk account with delegated permissions.
+Following simulated identity verification, the employee's password was reset using a helpdesk account with delegated permissions in Active Directory.
 
-The employee was required to change their password at the next logon. The incident was resolved after confirming the employee could log in.
+The employee was required to change the temporary password at the next logon. Successful authentication was verified before resolving the incident.
 
 ### Incident 2: Active Directory Account Lockout
 
 An HR employee reported being unable to log in after several failed authentication attempts.
 
-The domain account lockout policy and the employee's account status were checked using PowerShell.
+The domain account lockout policy and the employee's account status were reviewed using PowerShell. 
 
 ```powershell
 Get-ADDefaultDomainPasswordPolicy
 Get-ADUser -Identity <username> -Properties LockedOut
 ```
 
-To confirm the account lockout, Wazuh was used to search for Windows Security Event ID 4740 on the domain controller.
+Windows Security Event ID 4740 was then reviewed in Wazuh to confirm that the account had been locked.
 
 ```
 data.win.system.eventID: 4740 AND agent.name: DC01
@@ -89,14 +93,13 @@ To simulate the issue, WIN11-01 was configured to use an external DNS server (8.
 
 The following commands were used to check the workstation's network configuration, DNS resolution, domain controller discovery, and LDAP connectivity.
 
-```powershell
-ipconfig /all
-nslookup -type=SRV _ldap._tcp.dc._msdcs.corp.woof.test
-nltest /dsgetdc:corp.woof.test /force
-Test-NetConnection -ComputerName 192.168.23.100 -Port 389
-```
+- ipconfig /all - Review the workstation's IP and DNS configuration.
+- nslookup -type=SRV _ldap._tcp.dc._msdcs.corp.woof.test - Verify resolution of Active Directory service records.
+- nltest /dsgetdc:corp.woof.test /force - Confirm domain controller discovery.
+- Test-NetConnection -ComputerName 192.168.23.100 -Port 389 - Test LDAP connectivity to the domain controller.
 
-The incident was escalated to IT Infrastructure after identifying the incorrect DNS configuration. The system administrator corrected the DNS settings and cleared the local DNS cache.
+
+Troubleshooting identified an incorrect DNS server configuration on WIN11-01. The incident was escalated to IT Infrastructure, where the DNS settings were corrected and the local DNS cache was cleared.
 
 Testing confirmed that the workstation could resolve internal DNS records, locate the domain controller, and access domain resources.
 
@@ -106,7 +109,7 @@ Testing confirmed that the workstation could resolve internal DNS records, locat
 
 A Finance employee stated they were unable to access a departmental network share.
 
-Troubleshooting involved checking SMB connectivity, Active Directory group membership, share permissions, and NTFS permissions.
+Troubleshooting identified that the employee was not a member of the security group required to access the Finance network share.
 
 ```powershell
 Test-NetConnection -ComputerName DC01 -Port 445
@@ -114,29 +117,31 @@ Get-SmbShareAccess -Name Finance
 icacls "C:\Shares\Finance"
 ```
 
-The employee was not a member of the required security group in order to access the Finance shared resource.
-
-The incident was escalated to Identity and Access Management, where the employee's group membership was restored following a simulated manager's authorization.
+The incident was escalated to IAM, where the employee's group membership was restored following simulated manager authorization.
 
 ## Service Level Agreements
 
-A custom resolution SLA named **Woof - P3 Incident** was then configured to track Priority 3 incidents assigned to the IT Service Desk.
+A custom resolution SLA named Woof - P3 Incident was configured to track resolution times for Priority 3 incidents assigned to the IT Service Desk.
 
 The SLA pauses when an incident is placed on hold while awaiting the caller, resumes when the pause conditions are no longer met, and stops when the incident is resolved or closed.
 
-A five-minute resolution target was used for testing.
+A five-minute resolution target was used to validate SLA behavior within the lab.
 
-During testing, I noticed that the custom SLA was not attaching to incidents. After deactivating a preconfigured SLA and simplifying the start conditions, the custom SLA attached as expected.
+The custom SLA initially failed to attach to incidents. I deactivated a preconfigured SLA and simplified the start conditions, after which the custom SLA attached as expected.
 
-Test incidents were created to evaluate SLA completion, pause and resume conditions, and breach behavior.
+Test incidents were used to evaluate SLA completion, pause and resume conditions, and breach behavior.
 
 <img width="1752" height="313" alt="sla-completion-breach" src="https://github.com/user-attachments/assets/90759378-9d24-4bc9-a61f-492d3d1419a1" />
 
+In production, SLA targets should be established based on business impact, support availability, staffing, and agreed service requirements.
+
 ## Service Request Management
 
-A service catalog item named **Shared Folder Access Request** was created for employees to request access to network shares. A service catalog is where users can browse and request IT services and resources such as hardware, software licenses, and VPN access.
+A service catalog item named **Shared Folder Access Request** was created to standardize employee requests for network share access.
 
 The request form collects the employee requiring access, requested resource, access level, business justification, and approving manager.
+
+Standardizing these requests ensures that the information needed for authorization and fulfillment is available before access is granted.
 
 **Automated Approval Workflow**
 
@@ -150,7 +155,9 @@ To test the workflow, an HR employee submitted a request for read access to the 
 
 After the Finance manager approved the request, a fulfillment task was automatically generated and assigned to Identity and Access Management.
 
-To maintain least privilege, I created a separate security group named **Finance_Share_Read** instead of adding the employee to the Finance department's security group.
+To enforce least privilege, I created a dedicated security group named **Finance_Share_Read** rather than adding the employee to the Finance department's security group.
+
+This allows the employee to access the requested resource without receiving unrelated departmental permissions.
 
 **Troubleshooting Access Permissions**
 
@@ -175,16 +182,26 @@ Testing confirmed that the employee could access the Finance share. The troubles
 
 The approval process was automated, but an administrator still had to manually grant access through Active Directory. In a production environment, the workflow should automatically route each request to the appropriate resource owner for approval, prevent users from approving their own requests, and escalate or close requests that are not approved within a specified timeframe.
 
+Access fulfillment should also be logged and periodically reviewed to ensure that permissions remain appropriate as employees change roles or no longer require access.
+
 ## Knowledge Management
 
-A knowledge article titled Resetting Active Directory User Passwords was published in the Woof Technologies IT Support knowledge base to standardize password reset procedures.
+Drawing on my experience developing technical training materials and supporting users, I published a knowledge base article titled Resetting Active Directory User Passwords to standardize helpdesk password reset procedures.
 
-The article covers identity verification, password resets using delegated permissions, secure credential handling, authentication verification, and escalation procedures.
+The article documents identity verification, password resets using delegated permissions, secure credential handling, authentication validation, and escalation requirements.
 
 <img width="1669" height="864" alt="knowledge-base-article" src="https://github.com/user-attachments/assets/d13b8b6d-5177-426a-b801-833076f3e3bf" />
 
-## Key Takeaways
+Standardized procedures help technicians resolve recurring issues consistently while reducing unnecessary escalations and security risks.
 
-A big takeaway from this project was the importance of documenting technical investigations. Accurate work notes allow technicians to pick up where others left off without repeating troubleshooting steps.
+## Project Outcomes and Production Considerations
 
-Working with ServiceNow also helped me better understand how incident management, access management, and security monitoring fit into IT operations. The access request workflow was a good example of why granting access and authorizing access should be treated as separate responsibilities.
+This project applies my experience in technical support, instructional management, and technical documentation to a structured IT service management environment.
+
+The environment demonstrates how incident management, service level agreements, access approvals, and knowledge management support consistent IT operations.
+
+Accurate work notes and documented troubleshooting procedures allow technicians to continue investigations without repeating previous work. Defined escalation paths help ensure that incidents are assigned to personnel with the appropriate responsibilities and permissions.
+
+The access request workflow also demonstrates the importance of separating access authorization from access fulfillment to maintain accountability and enforce least privilege.
+
+In a production environment, approval routing, service level targets, access reviews, and escalation procedures would need to be aligned with organizational policies and business requirements.
