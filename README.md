@@ -85,7 +85,7 @@ The helpdesk account did not have permission to unlock domain accounts. The inci
 
 A Finance employee reported being unable to access domain resources from WIN11-01.
 
-To simulate the issue, WIN11-01 was configured to use an external DNS server instead of the internal DNS server hosted on DC01.
+To simulate the issue, WIN11-01 was configured to use an external DNS server (8.8.8.8) instead of the internal DNS server hosted on DC01.
 
 The following commands were used to check the workstation's network configuration, DNS resolution, domain controller discovery, and LDAP connectivity.
 
@@ -104,7 +104,7 @@ Testing confirmed that the workstation could resolve internal DNS records, locat
 
 ### Incident 4: Shared Folder Access Denied
 
-A Finance employee reported being unable to access a departmental network share.
+A Finance employee stated they were unable to access a departmental network share.
 
 Troubleshooting involved checking SMB connectivity, Active Directory group membership, share permissions, and NTFS permissions.
 
@@ -114,13 +114,13 @@ Get-SmbShareAccess -Name Finance
 icacls "C:\Shares\Finance"
 ```
 
-The employee was not a member of the security group required in order to access the Finance share.
+The employee was not a member of the required security group in order to access the Finance shared resource.
 
-The incident was escalated to Identity and Access Management, where the employee's group membership was restored following simulated manager authorization.
+The incident was escalated to Identity and Access Management, where the employee's group membership was restored following a simulated manager's authorization.
 
 ## Service Level Agreements
 
-A custom resolution SLA named **Woof - P3 Incident** was configured to track Priority 3 incidents assigned to the IT Service Desk.
+A custom resolution SLA named **Woof - P3 Incident** was then configured to track Priority 3 incidents assigned to the IT Service Desk.
 
 The SLA pauses when an incident is placed on hold while awaiting the caller, resumes when the pause conditions are no longer met, and stops when the incident is resolved or closed.
 
@@ -134,7 +134,7 @@ Test incidents were created to evaluate SLA completion, pause and resume conditi
 
 ## Service Request Management
 
-A service catalog item named **Shared Folder Access Request** was created for employees to request access to network shares.
+A service catalog item named **Shared Folder Access Request** was created for employees to request access to network shares. A service catalog is where users can browse and request IT services and resources such as hardware, software licenses, and VPN access.
 
 The request form collects the employee requiring access, requested resource, access level, business justification, and approving manager.
 
@@ -142,7 +142,7 @@ The request form collects the employee requiring access, requested resource, acc
 
 ServiceNow Workflow Studio was used to automate manager approvals.
 
-Once approved, a fulfillment task is automatically generated and assigned to Identity and Access Management. The requested item's state is updated based on the outcome of the fulfillment task. Rejected requests are configured to close without generating a task.
+When a request is approved, a fulfillment task is automatically created and assigned to Identity and Access Management. The requested item’s state is updated to reflect whether the task was completed successfully. If the request is rejected, it is closed without creating a fulfillment task.
 
 **Access Request Fulfillment**
 
@@ -163,7 +163,7 @@ Two issues were identified:
 - The SMB share was mapped to the parent directory instead of the Finance directory.
 - The new security group was missing from the NTFS access control list.
 
-The share path was corrected, and Read & execute permissions were granted to the new security group.
+The share path was corrected, and the new security group was assigned Read & execute permissions.
 
 ```powershell
 icacls "C:\Shares\Finance" /grant "WOOF\Finance_Share_Read:(OI)(CI)(RX)"
@@ -173,7 +173,7 @@ Testing confirmed that the employee could access the Finance share. The troubles
 
 <img width="2486" height="1129" alt="service-request-approval" src="https://github.com/user-attachments/assets/6fd18c8e-cf3d-475b-b89c-957823a21b25" />
 
-Although approvals were automated, access was granted manually through Active Directory. In a production environment, the workflow should automatically select the approver based on resource ownership, prevent self-approval, and handle approval timeouts.
+The approval process was automated, but an administrator still had to manually grant access through Active Directory. In a production environment, the workflow should automatically route each request to the appropriate resource owner for approval, prevent users from approving their own requests, and escalate or close requests that are not approved within a specified timeframe.
 
 ## Knowledge Management
 
