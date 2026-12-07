@@ -2,11 +2,11 @@
 
 ## Overview
 
-This project simulates the IT service management operations of Woof Technologies using ServiceNow.
+My background in technical instruction and instructional management involved troubleshooting technical issues, supporting staff and learners, documenting procedures, and coordinating escalations. This project applies that experience within a structured IT service management environment using ServiceNow.
 
-Using the Active Directory environment from my previous projects, I recreated several common IT support scenarios involving authentication, DNS, account lockouts, and resource access. ServiceNow was used to manage incidents, document troubleshooting, and coordinate escalations.
+Using the Active Directory infrastructure from my previous projects, I recreated common IT support incidents involving authentication, DNS, account lockouts, and resource access.
 
-The lab also covers configuration item management, service level agreements (SLAs), automated service request approvals, access provisioning, and knowledge management.
+The project focuses on incident prioritization, technical investigation, escalation procedures, service level agreements, and knowledge management. It also demonstrates how automated approval workflows and role-based access controls support consistent and secure IT operations.
 
 ## Project Objectives
 
