@@ -2,11 +2,11 @@
 Incident Management, Service Request Fulfillment, IT Support Operations
 ## Overview
 
-As the IT infrastructure of Woof Technologies expanded, a structured approach to incident management, technical support, and resource access was needed to support daily operations.
+As the IT infrastructure of Woof Technologies expanded, a formal process was needed to manage technical issues, employee support requests, and resource access.
 
-This project establishes an IT service management environment using ServiceNow, building on the Active Directory infrastructure and security monitoring capabilities implemented in previous projects.
+I implemented ServiceNow ITSM to manage incident prioritization, troubleshooting, escalation, service level agreements, and knowledge management.
 
-The environment supports incident prioritization, technical investigation, escalation procedures, service level agreements, and knowledge management. Automated approval workflows and role-based access controls were also implemented to standardize service requests and maintain accountability when granting resource access.
+Approval workflows and role-based access controls were also configured to ensure that resource access requests were authorized and documented before permissions were granted.
 
 ## Project Objectives
 
@@ -82,10 +82,7 @@ data.win.system.eventID: 4740 AND agent.name: DC01
 ```
 <img width="2010" height="924" alt="account-lockout-investigation" src="https://github.com/user-attachments/assets/03410e42-a3f0-42f5-a1e7-c4fd14249a4c" />
 
-
-The helpdesk account had permission to reset passwords but was not authorized to unlock domain accounts. Escalating the incident to IAM allowed the account to be unlocked without granting additional administrative privileges to the helpdesk account.
-
-This demonstrates how defined support responsibilities and delegated permissions help enforce least privilege during incident resolution. 
+The helpdesk account had permission to reset passwords but was not authorized to unlock domain accounts. Rather than granting additional privileges, I escalated the incident to IAM, where an authorized administrator unlocked the account.
 
 ### Incident 3: DNS Resolution Failure
 
@@ -124,8 +121,6 @@ icacls "C:\Shares\Finance"
 
 The incident was escalated to IAM, where the employee's group membership was restored following simulated manager authorization.
 
-Requiring authorization before restoring access helps prevent unauthorized changes to resource permissions during incident resolution.
-
 ## Service Level Agreements
 
 To establish measurable incident resolution targets, a custom resolution SLA named Woof - P3 Incident was configured for Priority 3 incidents assigned to the IT Service Desk.
@@ -141,8 +136,7 @@ Test incidents were used to evaluate SLA completion, pause and resume conditions
 <img width="1752" height="313" alt="sla-completion-breach" src="https://github.com/user-attachments/assets/90759378-9d24-4bc9-a61f-492d3d1419a1" />
 Test incidents used to validate SLA completion and breach behavior.
 
-
-In production, SLA targets should reflect business impact, support availability, staffing, and agreed service requirements. SLA performance can also help support managers identify recurring delays, evaluate support processes, and determine where additional resources may be needed.
+In production, SLA targets should account for business impact, staffing, and support availability. SLA performance can help managers identify recurring delays and determine where additional resources are needed.
 
 ## Service Request Management
 
@@ -164,11 +158,7 @@ Separating approval from fulfillment establishes clear responsibilities for auth
 
 An HR employee required read access to the Finance network share to support monthly payroll reconciliation. A service request was submitted and approved by the Finance manager, after which a fulfillment task was automatically assigned to IAM.
 
-Rather than adding the employee to the Finance department's security group, I created a dedicated security group named Finance_Share_Read.
-
-This provided a way to grant access to the requested resource without assigning unrelated departmental permissions.
-
-The dedicated security group also allows access to be managed independently as employee responsibilities change.
+Rather than adding the employee to the Finance department's security group, I created a dedicated security group named Finance_Share_Read. This allowed access to the requested resource to be managed independently without granting unrelated departmental permissions.
 
 **Troubleshooting Access Permissions**
 
@@ -207,16 +197,14 @@ The article documents identity verification, password resets using delegated per
 <img width="1669" height="864" alt="knowledge-base-article" src="https://github.com/user-attachments/assets/d13b8b6d-5177-426a-b801-833076f3e3bf" />
 Published knowledge base article documenting standardized Active Directory password reset procedures.
 
-Standardized procedures help technicians resolve recurring incidents consistently, reduce unnecessary escalations, and minimize security risks associated with account administration.
+Documenting these procedures helps technicians resolve common password issues consistently while following established security requirements.
 
 ## Project Outcomes and Production Considerations
 
-The ServiceNow environment establishes a structured approach to IT support operations within Woof Technologies. Incident management, service level agreements, access request workflows, and knowledge management provide a foundation for consistent and accountable service delivery.
+ServiceNow provides Woof Technologies with a central platform for managing IT incidents, tracking resolution targets, processing access requests, and maintaining technical documentation.
 
-Documented troubleshooting procedures and defined escalation paths help technicians resolve incidents while maintaining appropriate administrative boundaries.
+Defined support responsibilities and escalation procedures allow technicians to resolve issues without exceeding their administrative permissions. The access request workflow also establishes a process for authorizing, granting, and documenting employee access to organizational resources.
 
-The access request workflow demonstrates how business authorization, documented fulfillment, and least privilege access controls support secure resource management.
+In production, SLA targets, approval routing, access reviews, and escalation procedures should reflect organizational policies and business requirements.
 
-In production, SLA targets, approval routing, access reviews, and escalation procedures would need to align with organizational policies and business requirements.
-
-This project extends the existing identity management and security monitoring infrastructure by establishing the operational processes needed to support and maintain those systems.
+This project brings together the infrastructure, identity management, and security monitoring capabilities established in previous projects through a structured IT support process.
