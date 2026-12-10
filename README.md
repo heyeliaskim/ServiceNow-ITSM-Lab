@@ -85,7 +85,7 @@ data.win.system.eventID: 4740 AND agent.name: DC01
 
 The helpdesk account had permission to reset passwords but was not authorized to unlock domain accounts. Escalating the incident to IAM allowed the account to be unlocked without granting additional administrative privileges to the helpdesk account.
 
-This demonstrates how defined support responsibilities and delegated permissions help enforce least privilege during incident resolution. The important distinction here is that the permission restriction was not necessarily a technical problem. It was an administrative boundary that needed to be respected.
+This demonstrates how defined support responsibilities and delegated permissions help enforce least privilege during incident resolution. 
 
 ### Incident 3: DNS Resolution Failure
 
