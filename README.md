@@ -92,10 +92,10 @@ The investigation focused on determining whether the issue was related to networ
 
 The following commands were used to isolate the cause of the issue.
 
-- ipconfig /all - Review the workstation's IP and DNS configuration.
-- nslookup -type=SRV _ldap._tcp.dc._msdcs.corp.woof.test - Verify resolution of Active Directory service records.
-- nltest /dsgetdc:corp.woof.test /force - Confirm domain controller discovery.
-- Test-NetConnection -ComputerName 192.168.23.100 -Port 389 - Test LDAP connectivity to the domain controller.
+- ipconfig /all — Review the workstation's IP and DNS configuration.
+- nslookup -type=SRV _ldap._tcp.dc._msdcs.corp.woof.test — Verify resolution of Active Directory service records.
+- nltest /dsgetdc:corp.woof.test /force — Confirm domain controller discovery.
+- Test-NetConnection -ComputerName 192.168.23.100 -Port 389 — Test TCP connectivity to the domain controller's LDAP port.
 
 
 The investigation identified an incorrect DNS server configuration on WIN11-01. The incident was escalated to IT Infrastructure, where the DNS settings were corrected and the local DNS cache was cleared.
@@ -207,4 +207,4 @@ Defined support responsibilities and escalation procedures allow technicians to 
 
 In production, SLA targets, approval routing, access reviews, and escalation procedures should reflect organizational policies and business requirements.
 
-This project brings together the infrastructure, identity management, and security monitoring capabilities established in previous projects through a structured IT support process.
+This project establishes the IT support processes needed to maintain the infrastructure and security systems implemented in previous projects.
