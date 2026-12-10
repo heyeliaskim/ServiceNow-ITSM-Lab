@@ -53,7 +53,7 @@ Work notes were used to document technical findings, troubleshooting steps, and 
 Saved filters were configured to help technicians identify unassigned incidents, monitor active tickets, and prioritize issues requiring immediate attention.
 
 <img width="2541" height="428" alt="incident-queue" src="https://github.com/user-attachments/assets/5cba9e72-5f80-4fd6-8d07-7c2582c6a5ce" />
-_Incident queue displaying ticket priorities, assignment groups, and incident states._
+Incident queue displaying ticket priorities, assignment groups, and incident states.
 
 
 ### Incident 1: Forgotten Domain Password
@@ -82,7 +82,8 @@ data.win.system.eventID: 4740 AND agent.name: DC01
 ```
 
 <img width="2010" height="924" alt="account-lockout-investigation" src="https://github.com/user-attachments/assets/03410e42-a3f0-42f5-a1e7-c4fd14249a4c" />
-_Windows Security Event ID 4740 reviewed in Wazuh to confirm a domain account lockout._
+Windows Security Event ID 4740 reviewed in Wazuh to confirm a domain account lockout.
+
 
 The helpdesk account had permission to reset passwords but was not authorized to unlock domain accounts. Rather than granting additional privileges to the helpdesk account, I escalated the incident to IAM, where an authorized administrator unlocked the account.
 
@@ -111,7 +112,7 @@ The investigation identified an incorrect DNS server configuration on WIN11-01. 
 Testing confirmed that the workstation could resolve internal DNS records, locate the domain controller, and access domain resources.
 
 <img width="1525" height="1094" alt="incident-escalation-workflow" src="https://github.com/user-attachments/assets/ac243aaa-854d-4658-9f3d-1aaa57c2bfe7" />
-_Incident activity history documenting technical investigation, escalation, and resolution._
+Incident activity history documenting technical investigation, escalation, and resolution.
 
 ### Incident 4: Shared Folder Access Denied
 
@@ -126,6 +127,7 @@ Test-NetConnection -ComputerName DC01 -Port 445
 Get-SmbShareAccess -Name Finance
 icacls "C:\Shares\Finance"
 ```
+
 The incident was escalated to IAM, where the employee's group membership was restored following simulated manager authorization.
 
 Requiring authorization before restoring access helps prevent unauthorized changes to resource permissions during incident resolution.
@@ -143,7 +145,8 @@ The custom SLA initially failed to attach to incidents. I reviewed the SLA confi
 Test incidents were used to evaluate SLA completion, pause and resume conditions, and breach behavior.
 
 <img width="1752" height="313" alt="sla-completion-breach" src="https://github.com/user-attachments/assets/90759378-9d24-4bc9-a61f-492d3d1419a1" />
-_Test incidents used to validate SLA completion and breach behavior._
+Test incidents used to validate SLA completion and breach behavior.
+
 
 In production, SLA targets should reflect business impact, support availability, staffing, and agreed service requirements. SLA performance can also help support managers identify recurring delays, evaluate support processes, and determine where additional resources may be needed.
 
@@ -180,9 +183,10 @@ The employee was unable to access the Finance share despite having the correct s
 After confirming that the new security group was present in the employee's security token, I reviewed the SMB share configuration and NTFS permissions.
 
 Two issues were identified:
+
 - The SMB share was mapped to the parent directory instead of the Finance directory.
 - The new security group was missing from the NTFS access control list.
-- 
+  
 The share path was corrected, and the new security group was assigned Read & execute permissions.
 
 ```powershell
@@ -191,7 +195,8 @@ icacls "C:\Shares\Finance" /grant "WOOF\Finance_Share_Read:(OI)(CI)(RX)"
 Testing confirmed that the employee could access the Finance share. The troubleshooting steps, configuration changes, and test results were documented in the fulfillment task.
 
 <img width="2486" height="1129" alt="service-request-approval" src="https://github.com/user-attachments/assets/6fd18c8e-cf3d-475b-b89c-957823a21b25" />
-_Access request documenting manager authorization and the fulfillment workflow._
+Access request documenting manager authorization and the fulfillment workflow.
+
 
 The approval process was automated, but access was granted manually through Active Directory.
 
@@ -206,7 +211,7 @@ To standardize helpdesk password reset procedures, I developed and published a k
 The article documents identity verification, password resets using delegated permissions, secure credential handling, authentication validation, and escalation requirements.
 
 <img width="1669" height="864" alt="knowledge-base-article" src="https://github.com/user-attachments/assets/d13b8b6d-5177-426a-b801-833076f3e3bf" />
-_Published knowledge base article documenting standardized Active Directory password reset procedures._
+Published knowledge base article documenting standardized Active Directory password reset procedures.
 
 Standardized procedures help technicians resolve recurring incidents consistently, reduce unnecessary escalations, and minimize security risks associated with account administration.
 
