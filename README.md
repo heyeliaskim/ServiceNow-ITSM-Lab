@@ -77,11 +77,10 @@ Get-ADUser -Identity <username> -Properties LockedOut
 
 Windows Security Event ID 4740 was then reviewed in Wazuh to confirm that the account had been locked.
 
+```
 data.win.system.eventID: 4740 AND agent.name: DC01
-
-
+```
 <img width="2010" height="924" alt="account-lockout-investigation" src="https://github.com/user-attachments/assets/03410e42-a3f0-42f5-a1e7-c4fd14249a4c" />
-Windows Security Event ID 4740 reviewed in Wazuh to confirm a domain account lockout.
 
 
 The helpdesk account had permission to reset passwords but was not authorized to unlock domain accounts. Escalating the incident to IAM allowed the account to be unlocked without granting additional administrative privileges to the helpdesk account.
