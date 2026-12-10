@@ -77,25 +77,20 @@ Get-ADUser -Identity <username> -Properties LockedOut
 
 Windows Security Event ID 4740 was then reviewed in Wazuh to confirm that the account had been locked.
 
-```
 data.win.system.eventID: 4740 AND agent.name: DC01
-```
+
 
 <img width="2010" height="924" alt="account-lockout-investigation" src="https://github.com/user-attachments/assets/03410e42-a3f0-42f5-a1e7-c4fd14249a4c" />
 Windows Security Event ID 4740 reviewed in Wazuh to confirm a domain account lockout.
 
 
-The helpdesk account had permission to reset passwords but was not authorized to unlock domain accounts. Rather than granting additional privileges to the helpdesk account, I escalated the incident to IAM, where an authorized administrator unlocked the account.
+The helpdesk account had permission to reset passwords but was not authorized to unlock domain accounts. Escalating the incident to IAM allowed the account to be unlocked without granting additional administrative privileges to the helpdesk account.
 
-This demonstrates how defined support responsibilities and delegated permissions help enforce least privilege during incident resolution.
-
-The important distinction here is that the permission restriction was not necessarily a technical problem. It was an administrative boundary that needed to be respected.
-
-That demonstrates security awareness in everyday IT support operations.
+This demonstrates how defined support responsibilities and delegated permissions help enforce least privilege during incident resolution. The important distinction here is that the permission restriction was not necessarily a technical problem. It was an administrative boundary that needed to be respected.
 
 ### Incident 3: DNS Resolution Failure
 
-To recreate the incident, WIN11-01 was configured to use an external DNS server instead of the internal DNS server hosted on DC01.
+A Finance employee reported being unable to access domain resources from WIN11-01. To recreate the incident, WIN11-01 was configured to use an external DNS server instead of the internal DNS server hosted on DC01.
 
 The investigation focused on determining whether the issue was related to network connectivity, DNS resolution, or domain controller availability.
 
@@ -224,3 +219,5 @@ Documented troubleshooting procedures and defined escalation paths help technici
 The access request workflow demonstrates how business authorization, documented fulfillment, and least privilege access controls support secure resource management.
 
 In production, SLA targets, approval routing, access reviews, and escalation procedures would need to align with organizational policies and business requirements.
+
+This project extends the existing identity management and security monitoring infrastructure by establishing the operational processes needed to support and maintain those systems.
